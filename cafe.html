@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Cafe | Demo Website</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;color:#2b2118;line-height:1.6;background:#fffaf3}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#3b2415;color:#fff}
+nav a{color:#f3d9b1;text-decoration:none;margin-left:14px;font-size:.95rem}
+.hero{background:#5a3a22;color:#fff;text-align:center;padding:80px 20px}
+.hero h1{font-size:2.3rem;margin-bottom:10px}
+.hero p{max-width:480px;margin:0 auto 22px;color:#f3d9b1}
+.btn{display:inline-block;background:#e0a458;color:#2b2118;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:bold}
+section{max-width:820px;margin:0 auto;padding:46px 20px}
+h2{margin-bottom:18px;color:#3b2415}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.item{background:#fff;border:1px solid #ead8bd;border-radius:12px;padding:16px}
+.item h3{display:flex;justify-content:space-between;font-size:1.05rem}
+.item span{color:#b5651d}
+.item p{font-size:.9rem;color:#6b5844;margin-top:4px}
+.hours li{list-style:none;padding:6px 0;border-bottom:1px dashed #ead8bd;display:flex;justify-content:space-between}
+footer{background:#3b2415;color:#f3d9b1;text-align:center;padding:22px;font-size:.9rem}
+footer a{color:#e0a458}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>Sample Cafe</strong>
+  <div><a href="#menu">Menu</a><a href="#hours">Hours</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <h1>Fresh Coffee. Warm Welcome.</h1>
+  <p>Traditional Ethiopian coffee, fresh pastries and a calm place to work or meet friends.</p>
+  <a class="btn" href="#menu">See the Menu</a>
+</header>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="menu">
+    <div class="item"><h3>Buna <span>40 ETB</span></h3><p>Traditional Ethiopian coffee.</p></div>
+    <div class="item"><h3>Macchiato <span>60 ETB</span></h3><p>Espresso with a touch of milk.</p></div>
+    <div class="item"><h3>Spiced Tea <span>30 ETB</span></h3><p>Black tea with cinnamon and clove.</p></div>
+    <div class="item"><h3>Croissant <span>70 ETB</span></h3><p>Freshly baked every morning.</p></div>
+    <div class="item"><h3>Club Sandwich <span>150 ETB</span></h3><p>Chicken, egg and vegetables.</p></div>
+    <div class="item"><h3>Cake Slice <span>90 ETB</span></h3><p>Ask about today's flavor.</p></div>
+  </div>
+</section>
+
+<section id="hours">
+  <h2>Opening Hours</h2>
+  <ul class="hours">
+    <li><span>Monday - Friday</span><span>7:00 AM - 9:00 PM</span></li>
+    <li><span>Saturday</span><span>8:00 AM - 10:00 PM</span></li>
+    <li><span>Sunday</span><span>9:00 AM - 8:00 PM</span></li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Visit Us</h2>
+  <p>Bole Road, Addis Ababa (demo address)<br>Phone: +251 900 000 000 (demo)</p>
+</section>
+
+<footer>
+  This is a demo website made by Haileab.<br>
+  Want one for your business? <a href="https://t.me/Hal211323">Message me on Telegram</a>
+</footer>
+
+</body>
+</html>
