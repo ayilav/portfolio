@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haileab | Web Developer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6; }
+  header { background: #0f172a; color: #fff; text-align: center; padding: 70px 20px; }
+  header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+  header p { color: #cbd5e1; max-width: 520px; margin: 0 auto 24px; }
+  .btn { display: inline-block; background: #22c55e; color: #fff; padding: 12px 26px;
+         border-radius: 8px; text-decoration: none; font-weight: bold; }
+  section { max-width: 800px; margin: 0 auto; padding: 50px 20px; }
+  h2 { margin-bottom: 20px; color: #0f172a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .card { background: #f1f5f9; padding: 20px; border-radius: 10px; }
+  .card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+  .skills span { display: inline-block; background: #e2e8f0; padding: 6px 14px;
+                 border-radius: 20px; margin: 4px; font-size: 0.9rem; }
+  form { display: grid; gap: 12px; }
+  input, textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+  button { background: #0f172a; color: #fff; padding: 12px; border: 0; border-radius: 8px;
+           font-size: 1rem; cursor: pointer; }
+  footer { text-align: center; padding: 24px; background: #f1f5f9; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Hi, I'm Haileab</h1>
+  <p>Web developer and database administrator from Ethiopia. I build clean, mobile-friendly websites for small businesses.</p>
+  <a class="btn" href="#contact">Hire Me</a>
+</header>
+
+<section>
+  <h2>What I Do</h2>
+  <div class="grid">
+    <div class="card"><h3>Websites</h3><p>Landing pages and simple business websites.</p></div>
+    <div class="card"><h3>Mobile-Friendly</h3><p>Sites that look good on phones and computers.</p></div>
+    <div class="card"><h3>Databases</h3><p>Basic database setup and organizing data with SQL.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+    <span>SQL</span><span>Responsive Design</span>
+  </div>
+</section>
+
+<section>
+  <h2>About Me</h2>
+  <p>I recently graduated with a Diploma in Web Development and Database Administration from Chiro Chercher Polytechnic College. I communicate clearly, deliver on time, and make revisions until you are happy.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form action="mailto:hileabterefe@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Haileab" required>
+    <input type="email" name="email" placeholder="hileabterefe@gmail.com" required>
+    <textarea name="message" rows="4" placeholder="Tell me about your project" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p style="margin-top:14px">Telegram: @Hal211323</p>
+</section>
+
+<footer>&copy; 2026 Haileab. All rights reserved.</footer>
+
+</body>
+</html>
