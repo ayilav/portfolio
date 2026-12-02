@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haileab | Links</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;background:linear-gradient(160deg,#0b1220,#14532d 70%,#22c55e);display:flex;justify-content:center;padding:36px 18px}
+.box{width:100%;max-width:420px;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;background:#fff;color:#14532d;font-size:2.4rem;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+h1{font-size:1.5rem}
+.role{color:#bbf7d0;margin:4px 0 12px}
+.bio{color:#dcfce7;font-size:.95rem;margin-bottom:24px}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;padding:15px 18px;border-radius:14px;font-weight:bold}
+.links a:active{transform:scale(.98)}
+.links span{font-size:1.3rem}
+.share{margin-top:22px;background:#fff;color:#14532d;border:0;padding:12px 22px;border-radius:30px;font-weight:bold;cursor:pointer}
+footer{margin-top:28px;font-size:.8rem;color:#bbf7d0}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="avatar">H</div>
+  <h1>Haileab</h1>
+  <p class="role">Web Developer | Ethiopia</p>
+  <p class="bio">I build clean, mobile-friendly websites for small businesses. Follow my channel and see my work.</p>
+
+  <div class="links" id="links"></div>
+
+  <button class="share" id="share">Share this page</button>
+
+  <footer>
+    Want a page like this for your business? <a href="https://t.me/Hal211323">Message me on Telegram</a>
+  </footer>
+</div>
+
+<script>
+// Edit only this part to change links
+const LINKS = [
+  {icon: "✈️", label: "Join my Telegram channel", url: "https://t.me/AYuva_Tech"},
+  {icon: "📸", label: "Follow on Instagram",       url: "https://instagram.com/aylav1214"},
+  {icon: "💬", label: "Message me on Telegram",    url: "https://t.me/Hal211323"},
+  {icon: "🛒", label: "Order a website on Fiverr", url: "https://www.fiverr.com/haileab_terefe"},
+  {icon: "🌐", label: "See my portfolio",          url: "https://ayilav.github.io/portfolio"}
+];
+
+const box = document.getElementById("links");
+LINKS.forEach(l => {
+  const a = document.createElement("a");
+  a.href = l.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  const i = document.createElement("span");
+  i.textContent = l.icon;
+  const t = document.createElement("div");
+  t.textContent = l.label;
+  a.appendChild(i);
+  a.appendChild(t);
+  box.appendChild(a);
+});
+
+document.getElementById("share").onclick = async () => {
+  const url = location.href;
+  if (navigator.share) {
+    try { await navigator.share({title: document.title, url}); } catch (e) {}
+  } else if (navigator.clipboard) {
+    await navigator.clipboard.writeText(url);
+    alert("Link copied!");
+  }
+};
+</script>
+
+</body>
+</html>
