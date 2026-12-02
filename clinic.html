@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Clinic | Demo Website</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#17303a;background:#f5fbfc;line-height:1.6}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;border-bottom:1px solid #d6eaee}
+nav strong{color:#0e7490;font-size:1.1rem}
+nav a{color:#17303a;text-decoration:none;margin-left:14px;font-size:.92rem}
+.hero{background:linear-gradient(135deg,#0e7490,#0f766e);color:#fff;text-align:center;padding:70px 20px}
+.hero small{display:block;color:#a5f3fc;margin-bottom:8px}
+.hero h1{font-size:2rem;margin-bottom:10px}
+.hero p{max-width:480px;margin:0 auto 22px;color:#d9f6fa}
+.btn{display:inline-block;background:#fff;color:#0e7490;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:bold;margin:4px}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+section{max-width:860px;margin:0 auto;padding:44px 18px}
+h2{color:#0e7490;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #d6eaee;border-radius:14px;padding:18px}
+.card h3{font-size:1.02rem;margin-bottom:4px}
+.card p{font-size:.92rem;color:#4a6670}
+.icon{font-size:1.6rem;margin-bottom:6px}
+.hours{list-style:none;background:#fff;border:1px solid #d6eaee;border-radius:14px;padding:6px 18px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #d6eaee}
+.hours li:last-child{border:0}
+details{background:#fff;border:1px solid #d6eaee;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-top:8px;color:#4a6670;font-size:.95rem}
+form{display:grid;gap:12px;background:#fff;border:1px solid #d6eaee;border-radius:14px;padding:18px}
+label{font-size:.9rem;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #b7d3d9;border-radius:8px;font-size:1rem;margin-top:4px}
+button{background:#0e7490;color:#fff;border:0;padding:14px;border-radius:10px;font-size:1rem;font-weight:bold;cursor:pointer}
+.note{font-size:.85rem;color:#4a6670;margin-top:10px}
+footer{text-align:center;padding:24px;background:#0b4f63;color:#c9eef4;font-size:.9rem}
+footer a{color:#a5f3fc}
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>Sample Clinic</strong>
+  <div><a href="#services">Services</a><a href="#hours">Hours</a><a href="#book">Book</a></div>
+</nav>
+
+<header class="hero">
+  <small>ጤና ክሊኒክ</small>
+  <h1>Caring for your family's health</h1>
+  <p>Friendly staff, clean rooms and quick service. Book your visit in a minute.</p>
+  <a class="btn" href="#book">Book an Appointment</a>
+  <a class="btn alt" href="tel:+251900000000">Call Us</a>
+</header>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🩺</div><h3>General Consultation</h3><p>Check-ups and treatment for common health concerns.</p></div>
+    <div class="card"><div class="icon">🧪</div><h3>Laboratory</h3><p>Blood and urine tests with clear, fast results.</p></div>
+    <div class="card"><div class="icon">👶</div><h3>Child Health</h3><p>Growth checks and vaccinations for children.</p></div>
+    <div class="card"><div class="icon">🤰</div><h3>Maternal Health</h3><p>Care and follow-up for mothers before and after birth.</p></div>
+    <div class="card"><div class="icon">🦷</div><h3>Dental Care</h3><p>Cleaning, check-ups and basic dental treatment.</p></div>
+    <div class="card"><div class="icon">💊</div><h3>Pharmacy</h3><p>Prescribed medicines available on site.</p></div>
+  </div>
+</section>
+
+<section id="hours">
+  <h2>Opening Hours</h2>
+  <ul class="hours">
+    <li><span>Monday - Friday</span><span>8:00 AM - 6:00 PM</span></li>
+    <li><span>Saturday</span><span>8:00 AM - 2:00 PM</span></li>
+    <li><span>Sunday</span><span>Closed</span></li>
+  </ul>
+  <p class="note">Location: Bole, Addis Ababa (demo address). For emergencies, please go to the nearest hospital.</p>
+</section>
+
+<section id="faq">
+  <h2>Common Questions</h2>
+  <details><summary>Do I need an appointment?</summary><p>Walk-ins are welcome, but booking ahead reduces your waiting time.</p></details>
+  <details><summary>What should I bring?</summary><p>Your ID card and any previous medical papers or test results.</p></details>
+  <details><summary>How will you confirm my booking?</summary><p>We will reply to your message to confirm the day and time.</p></details>
+</section>
+
+<section id="book">
+  <h2>Book an Appointment</h2>
+  <form id="form">
+    <div><label for="name">Full name</label><input id="name" required placeholder="Your name"></div>
+    <div><label for="phone">Phone number</label><input id="phone" type="tel" required placeholder="09..."></div>
+    <div>
+      <label for="service">Service</label>
+      <select id="service">
+        <option>General Consultation</option>
+        <option>Laboratory</option>
+        <option>Child Health</option>
+        <option>Maternal Health</option>
+        <option>Dental Care</option>
+      </select>
+    </div>
+    <div><label for="date">Preferred date</label><input id="date" type="date" required></div>
+    <button type="submit">Send Request on Telegram</button>
+  </form>
+  <p class="note">The button opens Telegram with your details filled in. Just press send.</p>
+</section>
+
+<footer>
+  This is a demo website made by Haileab. It is not a real clinic.<br>
+  Want one for your clinic? <a href="https://t.me/Hal211323">Message me on Telegram</a>
+</footer>
+
+<script>
+const TELEGRAM = "Hal211323"; // change to the clinic's own Telegram username
+
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const text =
+    "Appointment request\n" +
+    "Name: " + document.getElementById("name").value + "\n" +
+    "Phone: " + document.getElementById("phone").value + "\n" +
+    "Service: " + document.getElementById("service").value + "\n" +
+    "Preferred date: " + document.getElementById("date").value;
+  window.location.href = "https://t.me/" + TELEGRAM + "?text=" + encodeURIComponent(text);
+});
+</script>
+
+</body>
+</html>
