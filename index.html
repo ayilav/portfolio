@@ -1,73 +1,298 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="am">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haileab | Web Developer</title>
+<title>Haileab Terefe | Web Developer</title>
+<meta name="description" content="Haileab Terefe, web developer and database administrator from Ethiopia. Clean, mobile-friendly websites for small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Noto+Sans+Ethiopic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; color: #1f2937; line-height: 1.6; }
-  header { background: #0f172a; color: #fff; text-align: center; padding: 70px 20px; }
-  header h1 { font-size: 2.2rem; margin-bottom: 10px; }
-  header p { color: #cbd5e1; max-width: 520px; margin: 0 auto 24px; }
-  .btn { display: inline-block; background: #22c55e; color: #fff; padding: 12px 26px;
-         border-radius: 8px; text-decoration: none; font-weight: bold; }
-  section { max-width: 800px; margin: 0 auto; padding: 50px 20px; }
-  h2 { margin-bottom: 20px; color: #0f172a; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-  .card { background: #f1f5f9; padding: 20px; border-radius: 10px; }
-  .card h3 { margin-bottom: 8px; font-size: 1.05rem; }
-  .skills span { display: inline-block; background: #e2e8f0; padding: 6px 14px;
-                 border-radius: 20px; margin: 4px; font-size: 0.9rem; }
-  form { display: grid; gap: 12px; }
-  input, textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
-  button { background: #0f172a; color: #fff; padding: 12px; border: 0; border-radius: 8px;
-           font-size: 1rem; cursor: pointer; }
-  footer { text-align: center; padding: 24px; background: #f1f5f9; font-size: 0.9rem; }
+:root{
+  --paper:#EEF2F7; --ink:#14214F; --muted:#51608A; --line:#CBD5E6;
+  --sun:#F2A900; --leaf:#1F7A5A; --white:#fff;
+  --head:"Bricolage Grotesque","Noto Sans Ethiopic",system-ui,sans-serif;
+  --body:"Noto Sans Ethiopic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.7;font-size:17px}
+html[lang=am] .en,html[lang=en] .am{display:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(238,242,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--head);font-weight:800;font-size:20px;text-decoration:none}
+nav{display:flex;align-items:center;gap:22px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.lang{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:3px 14px;font:700 14px var(--head);cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:640px){nav a.hide{display:none}}
+
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,5.4vw,58px);line-height:1.15;letter-spacing:-.02em}
+html[lang=am] h1{line-height:1.3}
+.lead{margin:20px 0 30px;color:var(--muted);max-width:46ch;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font:700 16px var(--head);text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.main:hover{background:#ffbb22}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+
+/* responsive demo */
+.demo{background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:14px 14px 18px;box-shadow:8px 8px 0 var(--ink)}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px;gap:10px}
+.demo-bar b{color:var(--ink);font-family:var(--head)}
+.demo input{width:100%;accent-color:var(--leaf);margin:0 0 12px}
+.stage{background:var(--paper);border-radius:8px;padding:12px;overflow:hidden;display:flex;justify-content:center}
+#frame{width:100%;max-width:100%;container-type:inline-size;background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:width .12s}
+.site-nav{display:flex;justify-content:space-between;padding:10px 14px;background:var(--ink);color:#fff;font:700 14px var(--head)}
+.site-hero{padding:18px 14px;background:linear-gradient(135deg,#FFF4D6,#fff)}
+.site-hero h3{font:800 22px/1.2 var(--head)}
+.site-hero p{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.menu{display:grid;grid-template-columns:1fr;gap:8px;padding:14px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.4}
+.item b{display:block;font-family:var(--head)}
+@container (min-width:420px){.menu{grid-template-columns:repeat(3,1fr)}.site-hero h3{font-size:28px}.site-hero{padding:26px 20px}}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.01em;margin-bottom:34px;line-height:1.3}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.svc{border-top:4px solid var(--ink);padding-top:16px}
+.svc:nth-child(2){border-color:var(--sun)}
+.svc:nth-child(3){border-color:var(--leaf)}
+.svc h3{font:700 21px var(--head);margin-bottom:6px}
+.svc p{color:var(--muted)}
+
+.work{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thumb{height:130px;text-align:center;padding:0 10px;display:grid;place-items:center;font:800 26px var(--head);color:#fff}
+.work div.t{padding:14px 16px 18px}
+.work h3{font:700 18px var(--head)}
+.work p{color:var(--muted);font-size:15px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 10px;margin-bottom:6px;color:var(--muted)}
+
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.skills span{background:var(--ink);color:var(--paper);border-radius:8px;padding:6px 16px;font:700 15px var(--head)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{max-width:60ch}
+.contact{background:var(--ink);color:var(--paper);border-radius:18px;padding:48px 28px;text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{color:#B9C4E4;margin-bottom:26px}
+.certs{list-style:none;padding:0;color:var(--muted);font-size:15px;line-height:1.9}.certs li:before{content:"✓ ";color:var(--leaf);font-weight:700}
+footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+
+/* motion */
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--sun);transform:scaleX(0);transform-origin:0 50%;z-index:10}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(20,33,79,.10)}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.hero:before{width:380px;height:380px;background:#FFD66B;top:-120px;right:8%}
+.hero:after{width:420px;height:420px;background:#A9BCEB;bottom:-180px;left:-80px;animation-duration:18s}
+@keyframes drift{to{transform:translate(50px,36px) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translate(-14px,-14px);box-shadow:0 0 0 var(--ink)}to{opacity:1}}
+.hero h1,.hero .lead,.hero .btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.3s}.hero .btns{animation-delay:.5s}
+.hero .demo{animation:pop .9s cubic-bezier(.2,.7,.2,1) .35s both}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.work{transition:transform .25s,box-shadow .25s}
+.work:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+.thumb{transition:letter-spacing .35s}
+.work:hover .thumb{letter-spacing:.04em}
+.svc{transition:padding-top .25s}
+.svc:hover{padding-top:26px}
+.btn{transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.skills span{transition:background .2s,color .2s,transform .2s}
+.skills span:hover{background:var(--sun);color:var(--ink);transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#frame{transition:none}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="bar"></div>
 
 <header>
-  <h1>Hi, I'm Haileab</h1>
-  <p>Web developer and database administrator from Ethiopia. I build clean, mobile-friendly websites for small businesses.</p>
-  <a class="btn" href="#contact">Hire Me</a>
+  <div class="wrap">
+    <a class="logo" href="#top">Haileab</a>
+    <nav>
+      <a class="hide" href="#work"><span class="am">ስራዎች</span><span class="en">Work</span></a>
+      <a class="hide" href="#about"><span class="am">ስለ እኔ</span><span class="en">About</span></a>
+      <a class="hide" href="#contact"><span class="am">አግኙኝ</span><span class="en">Contact</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Change language">EN</button>
+    </nav>
+  </div>
 </header>
 
-<section>
-  <h2>What I Do</h2>
-  <div class="grid">
-    <div class="card"><h3>Websites</h3><p>Landing pages and simple business websites.</p></div>
-    <div class="card"><h3>Mobile-Friendly</h3><p>Sites that look good on phones and computers.</p></div>
-    <div class="card"><h3>Databases</h3><p>Basic database setup and organizing data with SQL.</p></div>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>
+        <span class="am">ለንግድዎ ዘመናዊ ዌብሳይት እሰራለሁ።</span>
+        <span class="en">I build websites small businesses can be proud of.</span>
+      </h1>
+      <p class="lead">
+        <span class="am">ሀይለአብ ተረፈ እባላለሁ፣ ከኢትዮጵያ። ዌብ ዴቬሎፐርና ዳታቤዝ አስተዳዳሪ ነኝ። ስልክ ላይም ኮምፒውተር ላይም ጥሩ ሆነው የሚታዩ ንጹህ ዌብሳይቶችን እሰራለሁ።</span>
+        <span class="en">I'm Haileab Terefe, a web developer and database administrator from Ethiopia. I make clean sites that look good on a phone and on a computer.</span>
+      </p>
+      <div class="btns">
+        <a class="btn main" href="#contact"><span class="am">ስራ ስጡኝ</span><span class="en">Hire me</span></a>
+        <a class="btn alt" href="#work"><span class="am">ናሙናዎችን እዩ</span><span class="en">See samples</span></a>
+      </div>
+    </div>
+
+    <div class="demo" aria-label="Responsive demo">
+      <div class="demo-bar">
+        <b><span class="am">ስፋቱን ይቀይሩ</span><span class="en">Drag to resize</span></b>
+        <span id="px">100%</span>
+      </div>
+      <input id="size" type="range" min="260" max="560" value="560" aria-label="Width">
+      <div class="stage">
+        <div id="frame">
+          <div class="site-nav"><span>Sheger Café</span><span>☰</span></div>
+          <div class="site-hero">
+            <h3><span class="am">ትኩስ ቡና፣ ሞቅ ያለ ቦታ</span><span class="en">Fresh coffee, warm place</span></h3>
+            <p><span class="am">ከጠዋቱ 2 ሰዓት እስከ ማታ 3 ሰዓት ክፍት ነን።</span><span class="en">Open every day, 8am to 9pm.</span></p>
+          </div>
+          <div class="menu">
+            <div class="item"><b><span class="am">ማኪያቶ</span><span class="en">Macchiato</span></b>35 ETB</div>
+            <div class="item"><b><span class="am">ስፕሪስ</span><span class="en">Spris</span></b>40 ETB</div>
+            <div class="item"><b><span class="am">ባምቡሎኒ</span><span class="en">Bombolino</span></b>25 ETB</div>
+          </div>
+        </div>
+      </div>
+      <p class="note"><span class="am">ናሙና ንድፍ ነው። ስፋቱን ሲያሳንሱት አቀማመጡ በራሱ ይስተካከላል።</span><span class="en">A sample concept. The layout adjusts itself as the screen gets narrower.</span></p>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2><span class="am">የምሰራቸው ስራዎች</span><span class="en">What I do</span></h2>
+    <div class="grid3">
+      <div class="svc"><h3><span class="am">ዌብሳይቶች</span><span class="en">Websites</span></h3><p><span class="am">ላንዲንግ ፔጆችና ቀላል የንግድ ዌብሳይቶች፣ ያለ ከባድ ፍሬምወርክ የሚፈጥኑ።</span><span class="en">Landing pages and business websites that load fast, with no heavy frameworks.</span></p></div>
+      <div class="svc"><h3><span class="am">ዳታቤዝ ላይ የተመሰረቱ ሲስተሞች</span><span class="en">Database-driven systems</span></h3><p><span class="am">በPHP እና MySQL የመዝገብ፣ የፎርምና የአባላት አስተዳደር ሲስተሞች።</span><span class="en">Record keeping, forms and login systems built with PHP and MySQL.</span></p></div>
+      <div class="svc"><h3><span class="am">ለስልክ ተስማሚ</span><span class="en">Mobile-friendly</span></h3><p><span class="am">ስልክም ኮምፒውተርም ላይ ጥሩ ሆነው የሚታዩ ገጾች።</span><span class="en">Pages that look right on phones and computers.</span></p></div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <div class="skills">
-    <span>HTML</span><span>CSS</span><span>JavaScript</span>
-    <span>SQL</span><span>Responsive Design</span>
+<section id="work">
+  <div class="wrap">
+    <h2><span class="am">ፕሮጀክቶች</span><span class="en">Projects</span></h2>
+    <div class="grid3">
+      <div class="work"><div class="thumb" style="background:#14214F">Café · Shop · Clinic</div><div class="t"><span class="tag">HTML, CSS, JavaScript</span><h3><span class="am">ናሙና የንግድ ዌብሳይቶች</span><span class="en">Sample business websites</span></h3><p><span class="am">ለካፌ፣ ለሱቅና ለክሊኒክ የተሰሩ ሶስት ናሙናዎች። ደንበኛ የተጠናቀቀ ዌብሳይት ምን እንደሚመስል ያያል።</span><span class="en">Three demos for a café, a shop and a clinic, so clients can see a finished site.</span></p></div></div>
+      <div class="work"><div class="thumb" style="background:#1F7A5A">Hospital</div><div class="t"><span class="tag">HTML, CSS, PHP, MySQL</span><h3><span class="am">ሚኒሊክ ሆስፒታል ሲስተም</span><span class="en">Minilike Hospital system</span></h3><p><span class="am">የሆስፒታል መዝገቦችን የሚያስተዳድር ዌብ ሲስተም። የCOC ፕሮጀክት ስራ ነው።</span><span class="en">A web system for managing hospital records, built as COC project work.</span></p></div></div>
+      <div class="work"><div class="thumb" style="background:#C98A00">School</div><div class="t"><span class="tag">PHP, MySQL</span><h3><span class="am">የትምህርት ቤት አስተዳደር ሲስተም</span><span class="en">School management system</span></h3><p><span class="am">የትምህርት ቤት መረጃን የሚያደራጅ ዳታቤዝ ሲስተም። የCOC ፕሮጀክት ስራ ነው።</span><span class="en">A database-driven system for school information, built as COC project work.</span></p></div></div>
+      <div class="work"><div class="thumb" style="background:#3B4F9A">Credit</div><div class="t"><span class="tag">PHP, MySQL</span><h3><span class="am">የብድር አስተዳደር ሲስተም</span><span class="en">Credit management system</span></h3><p><span class="am">የዲፕሎማ ጥናቴ ፕሮጀክት። በኢትዮጵያ ንግድ ባንክ ጭሮ ቅርንጫፍ የብድር አሰጣጥና አፈጻጸም ላይ ተሰርቷል። SQL ስኬማና ሙሉ የመከላከያ ሰነድ አለው።</span><span class="en">My diploma research project on loan disbursement and performance at Commercial Bank of Ethiopia, Chiro branch. Includes the SQL schema and a full defense package.</span></p></div></div>
+      <div class="work"><div class="thumb" style="background:#7A3E8E">Quiz</div><div class="t"><span class="tag">HTML, CSS, JavaScript</span><h3><span class="am">የCOC ፈተና መለማመጃ አፖች</span><span class="en">COC exam prep quiz apps</span></h3><p><span class="am">ጥያቄዎችን የሚበትኑ፣ ወዲያው መልስ የሚያሳዩና ውጤት የሚሰጡ አፖች። ከICT ደረጃ 4፣ WDDBA እና ዳታቤዝ ማኔጅመንት ጥያቄዎች የተሰሩ።</span><span class="en">Quiz apps with shuffled questions, instant feedback and scoring, built from ICT Level 4, WDDBA and Database Management question banks.</span></p></div></div>
+      <div class="work"><a href="https://ayilav.github.io/portfolio" style="text-decoration:none"><div class="thumb" style="background:#14214F;border-bottom:6px solid var(--sun)">Haileab</div></a><div class="t"><span class="tag">HTML, CSS, JavaScript</span><h3><span class="am">ይህ ፖርትፎሊዮ</span><span class="en">This portfolio</span></h3><p><span class="am">በGitHub Pages ላይ የተጫነ፣ በአማርኛና በእንግሊዝኛ የሚነበብ ዌብሳይት።</span><span class="en">A bilingual site hosted on GitHub Pages.</span></p></div></div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>About Me</h2>
-  <p>I recently graduated with a Diploma in Web Development and Database Administration from Chiro Chercher Polytechnic College. I communicate clearly, deliver on time, and make revisions until you are happy.</p>
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2><span class="am">ስለ እኔ</span><span class="en">About me</span></h2>
+      <p><span class="am">ሀይለአብ ተረፈ እባላለሁ። በጭሮ ጨርጨር ፖሊቴክኒክ ኮሌጅ በዌብ ዴቬሎፕመንትና ዳታቤዝ አስተዳደር ዲፕሎማ በከፍተኛ ውጤት ተመርቄያለሁ (ነሐሴ 2018 ዓ.ም)፣ የCOC ፈተናውንም በ94% አልፌያለሁ። አሁን በኦዳ ቡልቱም ዩኒቨርሲቲ ኮምፒውተር ሳይንስ የመጀመሪያ ዓመት ተማሪ ነኝ። በኢትዮጵያ ለዕለት ተዕለት ችግሮች የሚሆኑ ተግባራዊ ቴክኖሎጂዎችን መስራት እፈልጋለሁ። አማርኛ የአፍ መፍቻዬ ነው፣ አንድ ሙሉ መጽሐፍ ወደ አማርኛ ተርጉሜያለሁ።</span><span class="en">I'm Haileab Terefe. I graduated with high marks in Web Development and Database Administration from Chiro Chercher Polytechnic College (August 2026) and passed the COC exam with 94%. I'm now a first-year Computer Science student at Odda Bultum University. I want to build practical technology for everyday problems in Ethiopia. Amharic is my first language, and I've translated a full book into Amharic.</span></p>
+    </div>
+    <div>
+      <h2><span class="am">ክህሎቶች</span><span class="en">Skills</span></h2>
+      <div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>SQL</span><span>Git &amp; GitHub</span></div>
+      <h2 style="margin-top:34px"><span class="am">ሰርተፊኬቶች</span><span class="en">Certificates</span></h2>
+      <ul class="certs">
+        <li><span class="am">COC በዌብ ዴቬሎፕመንትና ዳታቤዝ፣ 94%</span><span class="en">COC, Web Development and Database Administration, 94%</span></li>
+        <li><span class="am">Udacity፦ Programming Fundamentals</span><span class="en">Udacity: Programming Fundamentals</span></li>
+        <li><span class="am">Udacity፦ Android Developer Fundamentals</span><span class="en">Udacity: Android Developer Fundamentals</span></li>
+        <li><span class="am">Udacity፦ Data Analysis Fundamentals</span><span class="en">Udacity: Data Analysis Fundamentals</span></li>
+        <li><span class="am">Udacity፦ AI Fundamentals</span><span class="en">Udacity: AI Fundamentals</span></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
-  <h2>Contact Me</h2>
-  <form action="mailto:hileabterefe@gmail.com" method="post" enctype="text/plain">
-    <input type="text" name="name" placeholder="Haileab" required>
-    <input type="email" name="email" placeholder="hileabterefe@gmail.com" required>
-    <textarea name="message" rows="4" placeholder="Tell me about your project" required></textarea>
-    <button type="submit">Send Message</button>
-  </form>
-  <p style="margin-top:14px">Telegram: @Hal211323</p>
+<section id="contact" style="border:0;padding-top:20px">
+  <div class="wrap">
+    <div class="contact">
+      <h2><span class="am">ዌብሳይት ይፈልጋሉ?</span><span class="en">Need a website?</span></h2>
+      <p><span class="am">በቴሌግራም ወይም በFiverr ያግኙኝ። ለቀጥታ ደንበኞችም ክፍት ነኝ።</span><span class="en">Reach me on Telegram or Fiverr. I also take direct clients.</span></p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn main" href="https://t.me/AYuva_Tech" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn alt" style="color:var(--paper);border-color:var(--paper)" href="https://fiverr.com/haileab_terefe" target="_blank" rel="noopener">Fiverr</a>
+        <a class="btn alt" style="color:var(--paper);border-color:var(--paper)" href="mailto:hileabterefe@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
 </section>
+</main>
 
-<footer>&copy; 2026 Haileab. All rights reserved.</footer>
+<footer><div class="wrap">© 2026 Haileab Terefe</div></footer>
 
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('lang');
+  function set(l){root.lang=l;btn.textContent=l==='am'?'EN':'አማ';try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved==='en'?'en':'am');
+  btn.addEventListener('click',function(){set(root.lang==='am'?'en':'am')});
+  var s=document.getElementById('size'),f=document.getElementById('frame'),p=document.getElementById('px');
+  s.addEventListener('input',function(){f.style.width=s.value+'px';p.textContent=s.value+'px'});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setW(v){s.value=v;f.style.width=v+'px';p.textContent=Math.round(v)+'px'}
+  /* one-time sweep of the demo so visitors see the layout adapt */
+  if(!reduce){
+    var stop=false,t0=null,dur=4200;
+    function halt(){stop=true}
+    s.addEventListener('pointerdown',halt);s.addEventListener('keydown',halt);
+    function step(t){
+      if(stop)return; if(t0===null)t0=t;
+      var k=Math.min((t-t0)/dur,1),e=(1-Math.cos(k*2*Math.PI))/2; // 0 to 1 to 0
+      setW(560-e*290);
+      if(k<1)requestAnimationFrame(step);else setW(560);
+    }
+    setTimeout(function(){requestAnimationFrame(step)},1400);
+  }
+  /* scroll progress and header shadow */
+  var bar=document.getElementById('bar'),hd=document.querySelector('header');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    hd.classList.toggle('scrolled',h.scrollTop>8);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* reveal on scroll */
+  if(!reduce&&'IntersectionObserver' in window){
+    root.classList.add('js');
+    var groups=document.querySelectorAll('section .grid3,section .about,.skills,.certs,.contact');
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);
+      en.target.classList.add('in');
+    })},{threshold:.15});
+    document.querySelectorAll('section h2').forEach(function(el){el.classList.add('rv');io.observe(el)});
+    groups.forEach(function(g){
+      Array.prototype.forEach.call(g.children,function(c,i){
+        c.classList.add('rv');c.style.transitionDelay=(i*90)+'ms';io.observe(c);
+        c.addEventListener('transitionend',function h(e){
+          if(e.propertyName==='transform'){c.classList.remove('rv','in');c.style.transitionDelay='';c.removeEventListener('transitionend',h)}
+        });
+      });
+    });
+  }
+
+})();
+</script>
 </body>
 </html>
