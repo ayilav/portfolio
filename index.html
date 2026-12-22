@@ -118,6 +118,80 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,33,79,.10)}
 .skills span{transition:background .2s,color .2s,transform .2s}
 .skills span:hover{background:var(--sun);color:var(--ink);transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#frame{transition:none}*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+/* Portfolio refresh: Yuva Tech-inspired dark visual system */
+:root{
+  --paper:#080D1B; --ink:#F4F7FF; --muted:#AAB6D2; --line:rgba(148,170,215,.20);
+  --sun:#00E5FF; --leaf:#7B2FFF; --white:#101A30;
+  --head:"Bricolage Grotesque","Noto Sans Ethiopic",system-ui,sans-serif;
+  --body:"Noto Sans Ethiopic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{
+  background:
+    radial-gradient(ellipse at 78% 5%,rgba(123,47,255,.16),transparent 34rem),
+    radial-gradient(ellipse at 8% 24%,rgba(0,229,255,.10),transparent 30rem),
+    var(--paper);
+  color:var(--ink);
+}
+header{background:rgba(8,13,27,.84);border-bottom:1px solid var(--line)}
+.logo{color:#fff;letter-spacing:.02em}
+.logo:before{content:"Y";display:inline-grid;place-items:center;width:30px;height:30px;margin-right:9px;border:1px solid var(--sun);border-radius:9px;color:var(--sun);font-size:16px}
+nav a{color:#B9C6E2}
+nav a:hover{color:var(--sun)}
+.lang{border-color:var(--sun);color:var(--sun)}
+.lang:hover{background:var(--sun);color:#07101E}
+.hero{padding:88px 0 90px}
+.hero:before{background:#7B2FFF;opacity:.20}
+.hero:after{background:#00E5FF;opacity:.13}
+h1{color:#fff;max-width:760px}
+.lead{color:#B8C5E0}
+.btn{border-radius:12px;border-width:1px}
+.btn.main{background:linear-gradient(135deg,#00E5FF,#6EEBFF);border-color:#00E5FF;color:#07101E;box-shadow:0 8px 28px rgba(0,229,255,.16)}
+.btn.main:hover{background:#78F0FF}
+.btn.alt{border-color:rgba(205,220,255,.42);color:#F4F7FF;background:rgba(255,255,255,.035)}
+.btn.alt:hover{background:#182744;color:#fff}
+.demo{background:#111C33;border:1px solid rgba(0,229,255,.45);box-shadow:0 20px 70px rgba(0,0,0,.34),7px 7px 0 rgba(123,47,255,.45)}
+.demo-bar{color:#AAB6D2}
+.demo-bar b{color:#F4F7FF}
+.demo input{accent-color:#00E5FF}
+.stage{background:#091225}
+#frame{background:#fff;color:#14214F}
+section{border-top-color:var(--line)}
+h2{color:#F5F8FF}
+.svc{border-top-color:#00E5FF}
+.svc:nth-child(2){border-color:#7B2FFF}
+.svc:nth-child(3){border-color:#FF8A3D}
+.svc p,.work p{color:#AAB6D2}
+.work{background:linear-gradient(155deg,rgba(20,32,58,.96),rgba(13,22,42,.96));border:1px solid rgba(148,170,215,.22);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.work:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(0,0,0,.30),0 0 0 1px rgba(0,229,255,.24)}
+.thumb{height:150px;background-image:radial-gradient(circle at 80% 20%,rgba(255,255,255,.18),transparent 38%),linear-gradient(135deg,rgba(0,229,255,.18),rgba(123,47,255,.25))}
+.tag{border-color:rgba(0,229,255,.32);color:#8FEFFF;background:rgba(0,229,255,.06)}
+.work h3{color:#F5F8FF}
+.skills span{background:#14223D;border:1px solid rgba(0,229,255,.22);color:#D9F9FF}
+.skills span:hover{background:#00E5FF;color:#07101E}
+.certs{color:#B9C6E2}
+.certs li:before{color:#00E5FF}
+.contact{background:linear-gradient(135deg,#111D38,#1B1640);border:1px solid rgba(0,229,255,.3);box-shadow:0 22px 60px rgba(0,0,0,.24)}
+.contact p{color:#B9C6E2}
+footer{color:#8291B1}
+.project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.project-links a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid rgba(0,229,255,.32);border-radius:9px;color:#9AF3FF;text-decoration:none;font-size:13px;font-weight:700}
+.project-links a:hover{background:rgba(0,229,255,.10);border-color:#00E5FF}
+@media(max-width:640px){
+  .hero{padding:58px 0 62px}
+  .hero .wrap{gap:30px}
+  .wrap{padding-left:18px;padding-right:18px}
+  header .wrap{height:60px}
+  nav{gap:10px}
+  .btn{padding:12px 17px;font-size:15px}
+  section{padding:56px 0}
+  .demo{padding:11px}
+  .contact{padding:36px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.hero:after{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -193,7 +267,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,33,79,.10)}
   <div class="wrap">
     <h2><span class="am">ፕሮጀክቶች</span><span class="en">Projects</span></h2>
     <div class="grid3">
-      <div class="work"><div class="thumb" style="background:#14214F">Café · Shop · Clinic</div><div class="t"><span class="tag">HTML, CSS, JavaScript</span><h3><span class="am">ናሙና የንግድ ዌብሳይቶች</span><span class="en">Sample business websites</span></h3><p><span class="am">ለካፌ፣ ለሱቅና ለክሊኒክ የተሰሩ ሶስት ናሙናዎች። ደንበኛ የተጠናቀቀ ዌብሳይት ምን እንደሚመስል ያያል።</span><span class="en">Three demos for a café, a shop and a clinic, so clients can see a finished site.</span></p></div></div>
+      <div class="work"><div class="thumb" style="background:#14214F">Café · Shop · Clinic</div><div class="t"><span class="tag">HTML, CSS, JavaScript</span><h3><span class="am">ናሙና የንግድ ዌብሳይቶች</span><span class="en">Sample business websites</span></h3><p><span class="am">ለካፌ፣ ለሱቅና ለክሊኒክ የተሰሩ ሶስት ናሙናዎች። ደንበኛ የተጠናቀቀ ዌብሳይት ምን እንደሚመስል ያያል።</span><span class="en">Three demos for a café, a shop and a clinic, so clients can see a finished site.</span></p><div class="project-links"><a href="cafe.html">☕ Café demo ↗</a><a href="shop.html">🛍 Shop demo ↗</a><a href="clinic.html">✚ Clinic demo ↗</a></div></div></div>
       <div class="work"><div class="thumb" style="background:#1F7A5A">Hospital</div><div class="t"><span class="tag">HTML, CSS, PHP, MySQL</span><h3><span class="am">ሚኒሊክ ሆስፒታል ሲስተም</span><span class="en">Minilike Hospital system</span></h3><p><span class="am">የሆስፒታል መዝገቦችን የሚያስተዳድር ዌብ ሲስተም። የCOC ፕሮጀክት ስራ ነው።</span><span class="en">A web system for managing hospital records, built as COC project work.</span></p></div></div>
       <div class="work"><div class="thumb" style="background:#C98A00">School</div><div class="t"><span class="tag">PHP, MySQL</span><h3><span class="am">የትምህርት ቤት አስተዳደር ሲስተም</span><span class="en">School management system</span></h3><p><span class="am">የትምህርት ቤት መረጃን የሚያደራጅ ዳታቤዝ ሲስተም። የCOC ፕሮጀክት ስራ ነው።</span><span class="en">A database-driven system for school information, built as COC project work.</span></p></div></div>
       <div class="work"><div class="thumb" style="background:#3B4F9A">Credit</div><div class="t"><span class="tag">PHP, MySQL</span><h3><span class="am">የብድር አስተዳደር ሲስተም</span><span class="en">Credit management system</span></h3><p><span class="am">የዲፕሎማ ጥናቴ ፕሮጀክት። በኢትዮጵያ ንግድ ባንክ ጭሮ ቅርንጫፍ የብድር አሰጣጥና አፈጻጸም ላይ ተሰርቷል። SQL ስኬማና ሙሉ የመከላከያ ሰነድ አለው።</span><span class="en">My diploma research project on loan disbursement and performance at Commercial Bank of Ethiopia, Chiro branch. Includes the SQL schema and a full defense package.</span></p></div></div>
@@ -230,7 +304,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(20,33,79,.10)}
       <h2><span class="am">ዌብሳይት ይፈልጋሉ?</span><span class="en">Need a website?</span></h2>
       <p><span class="am">በቴሌግራም ወይም በFiverr ያግኙኝ። ለቀጥታ ደንበኞችም ክፍት ነኝ።</span><span class="en">Reach me on Telegram or Fiverr. I also take direct clients.</span></p>
       <div class="btns" style="justify-content:center">
-        <a class="btn main" href="https://t.me/AYuva_Tech" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn main" href="https://t.me/Hal211323" target="_blank" rel="noopener">Telegram</a>
         <a class="btn alt" style="color:var(--paper);border-color:var(--paper)" href="https://fiverr.com/haileab_terefe" target="_blank" rel="noopener">Fiverr</a>
         <a class="btn alt" style="color:var(--paper);border-color:var(--paper)" href="mailto:hileabterefe@gmail.com">Email</a>
       </div>
