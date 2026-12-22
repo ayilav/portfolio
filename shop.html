@@ -10,7 +10,7 @@ const items=[
 {name:"Classic Sunglasses",cat:"Accessories",price:950,img:"photo-1511499767150-a48a237f0083"},
 {name:"Soft Knit Top",cat:"Shirts",price:2300,img:"photo-1576566588028-4147f3842f27"},
 {name:"Leather Loafers",cat:"Shoes",price:3900,img:"photo-1531310197839-ccf54634509e"},
-{name:"Mini Shoulder Bag",cat:"Bags",price:2450,img:"photo-159087ᵢ0-7c9b5e2f8b8a"}
+{name:"Mini Shoulder Bag",cat:"Bags",price:2450,img:"photo-1590875803698-04f4f3e2f7a8"}
 ];
 let category="All";
 function render(){let list=items.filter(x=>(category==="All"||x.cat===category)&&x.name.toLowerCase().includes(document.getElementById("search").value.toLowerCase()));let s=document.getElementById("sort").value;if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("products").innerHTML=list.map(x=>'<article class="product"><img loading="lazy" src="https://images.unsplash.com/'+x.img+'?auto=format&fit=crop&w=700&q=80" alt="'+x.name+'"><div class="pbody"><div class="tag">'+x.cat+'</div><h3>'+x.name+'</h3><div class="price">ETB '+x.price.toLocaleString("en-US")+'</div><a class="buy" href="https://t.me/Hal211323?text='+encodeURIComponent("Hello, I am interested in "+x.name)+ '">ASK ABOUT THIS ITEM ↗</a></div></article>').join("")||"<p>No items found. Try another search.</p>";}
